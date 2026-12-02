@@ -1,0 +1,207 @@
+/* near cosmetic: Produktseite nach dem Titelvideo (index.html). */
+
+.near-shop {
+  display: grid;
+  grid-template-columns: 45fr 55fr;
+  grid-template-rows: minmax(0, 1fr);
+  height: 100vh;
+  height: 100svh;
+}
+
+.near-shop button { border: 0; padding: 0; background: none; cursor: pointer; }
+.near-shop img { display: block; }
+
+/* ---------- linke Spalte ---------- */
+.near-shop__brand {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  background: #e2ddd9;
+}
+
+/* Oben Platz fuer die Menueleiste. */
+.near-shop__logo {
+  min-height: 0;
+  padding: 4.2rem 8% 1.2rem;
+}
+
+.near-shop__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.near-shop__media {
+  display: grid;
+  grid-template-columns: 554fr 300fr;
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+}
+
+.near-shop__tile {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.near-shop__tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+.near-shop__tile:hover img { transform: scale(1.03); }
+.near-shop__tile:focus-visible { outline: 3px solid #5458b0; outline-offset: -3px; }
+
+.near-shop__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .55);
+  transform: translate(-50%, -50%);
+}
+
+.near-shop__play::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  border-style: solid;
+  border-width: .7rem 0 .7rem 1.1rem;
+  border-color: transparent transparent transparent #fff;
+  transform: translate(-50%, -50%);
+}
+
+/* ---------- rechte Spalte ---------- */
+.near-shop__product {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 1rem;
+  min-width: 0;
+  min-height: 0;
+  padding: 4.2rem 1.5rem 1.5rem;
+  background: #f2f2f2;
+}
+
+.near-shop__thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  min-height: 0;
+}
+
+/* Alle sechs passen auch auf niedrige Fenster. */
+.near-shop__thumb {
+  width: min(4.6rem, 10vh);
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+}
+
+.near-shop button.near-shop__thumb { border: 2px solid transparent; }
+.near-shop button.near-shop__thumb[aria-pressed="true"] { border-color: #000; }
+.near-shop button.near-shop__thumb:focus-visible { outline: 3px solid #5458b0; }
+.near-shop__thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+.near-shop__view { position: relative; min-width: 0; min-height: 0; }
+
+.near-shop__view img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ---------- Outtake-Bilder ----------
+   Ohne Video blendet js/outtakes.js die Kachel nicht ein, deshalb hier
+   dauerhaft sichtbar. */
+.ot-tile.ot-tile--image {
+  position: relative;
+  background: #f2f2f2;
+  opacity: 1;
+  transform: none;
+}
+.ot-tile--image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ---------- Nummerierte Loesungsschritte ---------- */
+.track__panel--near .ot-block ol {
+  margin: 0;
+  padding-left: 1.2em;
+  color: rgba(255, 255, 255, .68);
+}
+
+/* Die Zahl ersetzt den Punkt der normalen Liste. */
+.track__panel--near .ot-block ol li {
+  padding-left: .2rem;
+}
+.track__panel--near .ot-block ol li::before {
+  content: none;
+}
+
+/* ---------- Reel gross ---------- */
+.near-reel {
+  padding: 0;
+  border: 0;
+  background: #000;
+  overflow: visible;
+}
+
+.near-reel::backdrop { background: rgba(0, 0, 0, .85); }
+
+.near-reel__video {
+  display: block;
+  width: min(90vw, calc(85vh * 608 / 1080));
+  aspect-ratio: 608 / 1080;
+}
+
+.near-reel__close {
+  position: absolute;
+  z-index: 1;
+  top: .5rem;
+  right: .5rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .65);
+  color: #fff;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ---------- Handy: Spalten untereinander ---------- */
+@media (max-width: 760px) {
+  .near-shop {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    height: auto;
+  }
+  .near-shop__brand { grid-template-rows: auto auto; }
+  .near-shop__logo { height: 17rem; }
+  .near-shop__media { height: 94vw; }
+  .near-shop__product {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    padding: 1rem;
+  }
+  .near-shop__view { order: -1; aspect-ratio: 1; }
+  .near-shop__thumbs { flex-direction: row; justify-content: center; gap: .35rem; }
+  .near-shop__thumb { width: auto; flex: 1 1 0; max-width: 4.6rem; }
+}

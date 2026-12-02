@@ -275,7 +275,7 @@
     });
 
     /* Overlay ausblenden, sobald man den Hero weiterscrollt. Gemessen wird
-       ab der Oberkante von Ansicht 2 (TurnTrack.tops[1]) - das ist die
+       ab der Oberkante der Serum-Ansicht (TurnTrack.tops) - das ist die
        Position, an der der Hero im Bild steht. */
     function serumUpdate() {
       if (reduceMotion) {
@@ -286,7 +286,10 @@
         var h = window.innerHeight || document.documentElement.clientHeight;
         var arrival = 0;
         var tops = window.TurnTrack && window.TurnTrack.instance && window.TurnTrack.instance.tops;
-        if (tops && tops.length > 1) arrival = tops[1];
+        /* Platz der Serum-Ansicht im Track: nicht auf jeder Seite derselbe. */
+        var view = Array.prototype.indexOf.call(
+          document.querySelectorAll(".track__panel"), document.getElementById("serum"));
+        if (tops && view >= 0 && tops.length > view) arrival = tops[view];
         var p = Math.min(1, Math.max(0, ((window.pageYOffset || 0) - arrival) / (h * 0.5)));
         serumOverlay.style.opacity = String(1 - p);
       }
@@ -1341,4 +1344,21 @@
   layoutSave();
   window.addEventListener("resize", layoutSave);
   window.addEventListener("load", layoutSave);
+})();
+
+/* near cosmetic: stummes Titelvideo, laeuft in Dauerschleife.
+   Ausserhalb des Bildes pausiert es und beginnt danach von vorn. */
+(function () {
+  var video = document.getElementById("nearVideo");
+  if (!video || !("IntersectionObserver" in window)) return;
+  video.muted = true;
+  new IntersectionObserver(function (entries) {
+    if (entries[entries.length - 1].intersectionRatio >= 0.5) {
+      try { video.currentTime = 0; } catch (e) {}
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+    } else {
+      video.pause();
+    }
+  }, { threshold: [0, 0.5] }).observe(video);
 })();

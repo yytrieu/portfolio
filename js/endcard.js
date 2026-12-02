@@ -137,10 +137,17 @@
     Array.prototype.forEach.call(buttons, function (button) {
       button.addEventListener("click", function () {
         var behavior = reduceMotion ? "auto" : "smooth";
-        try {
-          window.scrollTo({ top: 0, behavior: behavior });
-        } catch (e) {
-          window.scrollTo(0, 0);
+        /* Ueber den Track springen: freies Hochscrollen endet am Anfang
+           des aktuellen Projekts (js/track.js). */
+        var t = window.TurnTrack;
+        if (t && t.instance) {
+          t.instance.goTo(0);
+        } else {
+          try {
+            window.scrollTo({ top: 0, behavior: behavior });
+          } catch (e) {
+            window.scrollTo(0, 0);
+          }
         }
         /* Fokus zurueck auf den Seitenanfang, damit Tastaturnutzer nicht
            am Seitenende stehen bleiben. */

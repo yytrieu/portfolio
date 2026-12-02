@@ -384,7 +384,7 @@
       applyPan(i);
 
       /* Nur die sichtbare Ansicht darf Ton haben. */
-      if (window.SerumVideo) window.SerumVideo.setAudible(i === 1);
+      if (window.SerumVideo) window.SerumVideo.setAudible(panels[i].id === "serum");
     }
 
     /* Welche Ansicht ist aktiv? Die, deren Oberkante als letzte ueber der
@@ -510,34 +510,48 @@
 
     /* ---------- Scroll-Zustand ------------------------------------------ */
 
+    /* Sprung an eine Track-Grenze (Anfang oder Ende). */
+    function holdAt(y) {
+      var goal = Math.round(y);
+      if (window.SmoothScroll && window.SmoothScroll.enabled) {
+        window.SmoothScroll.to(goal, { immediate: true });
+      } else {
+        try {
+          window.scrollTo({ top: goal, behavior: "auto" });
+        } catch (e) {
+          window.scrollTo(0, goal);
+        }
+      }
+      /* Das Zurueckziehen an die Grenze ist ein Sprung, kein Scrollen
+         des Nutzers (siehe announceJump oben). */
+      announceJump(goal);
+    }
+
     function update() {
       rafPending = false;
 
       var y = scrollTop();
+
+      /* Harte Grenze am Anfang eines Tracks: Hochscrollen endet auf dessen
+         erster Seite. Ins vorige Projekt fuehren nur Sprunge (Zurueck-Pfeil,
+         Menue, Pfeiltaste, Tief-Link) - die setzen "current" selbst neu. */
+      if (current > 0 && y < tops[current] - 0.5) {
+        y = tops[current];
+        holdAt(y);
+      }
+
       var k = indexAt(y);
       var lim = limits[k];
 
       /* Harte Grenze am Ende eines Tracks: keine Position hinter der
-         letzten Seite. Beim Hochscrollen ueber eine Track-Grenze zieht das
-         auf die letzte Seite des vorigen Tracks (die Spur gleitet dabei
-         nach links). Verschiebt sich die Grenze durch neue Inhaltshoehen
+         letzten Seite.
+         Verschiebt sich die Grenze durch neue Inhaltshoehen
          (Phasen-Tab), ist das hier nur noch die Sicherheitsleine: die
          Phasen-Panels halten ihre Hoehe (js/serum-phases.js, reserveHeight),
          damit die Grenze beim Klick nicht wandert und nichts springt. */
       if (lim !== Infinity && y > lim + 0.5) {
         y = lim;
-        if (window.SmoothScroll && window.SmoothScroll.enabled) {
-          window.SmoothScroll.to(Math.round(lim), { immediate: true });
-        } else {
-          try {
-            window.scrollTo({ top: Math.round(lim), behavior: "auto" });
-          } catch (e) {
-            window.scrollTo(0, Math.round(lim));
-          }
-        }
-        /* Das Zurueckziehen an die Grenze ist ein Sprung, kein Scrollen
-           des Nutzers (siehe announceJump oben). */
-        announceJump(lim);
+        holdAt(y);
       }
 
       setActive(k);
@@ -568,6 +582,17 @@
       var y = scrollTop();
       var k = indexAt(y);
       var lim = limits[k];
+
+      /* Dasselbe am Track-Anfang nach oben. */
+      if (e.deltaY < 0 && current > 0 && y <= tops[current] + 1) {
+        if (window.SmoothScroll && window.SmoothScroll.enabled) {
+          window.SmoothScroll.to(tops[current], { immediate: true });
+        } else {
+          e.preventDefault();
+        }
+        return;
+      }
+
       if (lim === Infinity) return;
       if (e.deltaY > 0 && y >= lim - 1) {
         /* Mit Lenis gibt es kein zweites preventDefault: die Scroll-Schicht
@@ -589,6 +614,7 @@
       var target = document.getElementById(hash.slice(1));
       if (!target) return;
       var y = Math.max(0, Math.round(target.getBoundingClientRect().top + scrollTop()));
+      current = -1;   // gewollter Sprung: Anfangs-Grenze loesen
       if (window.SmoothScroll && window.SmoothScroll.enabled) {
         window.SmoothScroll.to(y, { immediate: true });
       } else {

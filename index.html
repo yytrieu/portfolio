@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/outtakes.css">
   <link rel="stylesheet" href="css/showroom.css">
   <link rel="stylesheet" href="css/track.css">
+  <link rel="stylesheet" href="css/near.css">
   <link rel="stylesheet" href="css/curtain.css">
   <link rel="stylesheet" href="css/imageviewer.css">
   <link rel="stylesheet" href="css/music.css">
@@ -31,9 +32,10 @@
   <nav class="topbar" id="topbar" aria-label="Projekte">
     <ul class="topbar__list">
       <li><a class="topbar__link" href="#main" data-view="0">fashion</a></li>
-      <li><a class="topbar__link" href="#serum" data-view="1">cosmetic</a></li>
-      <li><a class="topbar__link" href="#curtain-view" data-view="2">accessory</a></li>
-      <li><a class="topbar__link" href="#music-view" data-view="3">music</a></li>
+      <li><a class="topbar__link" href="#near" data-view="1">cosmetic</a></li>
+      <li><a class="topbar__link" href="#serum" data-view="2">skincare</a></li>
+      <li><a class="topbar__link" href="#curtain-view" data-view="3">accessory</a></li>
+      <li><a class="topbar__link" href="#music-view" data-view="4">music</a></li>
     </ul>
   </nav>
 
@@ -320,6 +322,123 @@
 
     </section>
     </div><!-- /Panel 1 -->
+
+    <!-- ================= near cosmetic =================
+         Steht zwischen Projekt 1 und dem Serum. Vorerst nur der
+         Videobildschirm; die <section> ist der eine Screen der Ansicht. -->
+    <div class="track__panel track__panel--near" id="near">
+      <section class="near-hero" aria-label="near cosmetic">
+        <video class="near-hero__video" id="nearVideo" src="media/projects/near/near-header.mp4"
+               muted loop playsinline preload="auto" aria-label="Kampagnenvideo near Blush und Lip Balm"></video>
+        <div class="stage__overlay">
+          <div class="stage__text">
+            <h2 class="stage__title">blush &amp; lip balm</h2>
+            <p class="stage__subtitle">AI COSMETIC BRAND</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Produktseite: links Marke, Kampagnenbild und Reel, rechts die
+           Produktbilder wie im Online-Shop (js/near.js). -->
+      <section class="near-shop" aria-label="Heart Locket Produktansicht">
+        <div class="near-shop__brand">
+          <div class="near-shop__logo">
+            <img src="media/projects/near/heartlocket.avif" width="525" height="402" alt="Heart Locket – Blush &amp; Lips Balsam">
+          </div>
+          <div class="near-shop__media">
+            <button class="near-shop__tile" type="button" data-viewer-src="media/projects/near/near-cosmetic-model.avif"
+                    data-viewer-alt="Model mit Blush und Lippenbalsam" data-viewer-label="near – Kampagnenbild"
+                    aria-label="Kampagnenbild vergrößern">
+              <img src="media/projects/near/nearcosmetic.avif" alt="">
+            </button>
+            <button class="near-shop__tile" type="button" id="nearReelOpen" aria-label="Reel abspielen">
+              <img src="media/projects/near/near-video.avif" alt="">
+              <span class="near-shop__play" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+        <div class="near-shop__product">
+          <div class="near-shop__thumbs">
+            <button class="near-shop__thumb" type="button" data-near-src="media/projects/near/near-heartpendant.avif" data-near-alt="Rote near-Schachtel mit Herzanhänger" aria-label="Rote near-Schachtel mit Herzanhänger anzeigen" aria-pressed="true">
+              <img src="media/projects/near/near-heartpendant.avif" alt="" loading="lazy">
+            </button>
+            <button class="near-shop__thumb" type="button" data-near-src="media/projects/near/near-heartpendant2.avif" data-near-alt="Geöffneter Herzanhänger mit rotem Balsam" aria-label="Geöffneter Herzanhänger mit rotem Balsam anzeigen" aria-pressed="false">
+              <img src="media/projects/near/near-heartpendant2.avif" alt="" loading="lazy">
+            </button>
+            <button class="near-shop__thumb" type="button" data-near-src="media/projects/near/near-heartpendant3.avif" data-near-alt="Geschlossener Herzanhänger von vorn" aria-label="Geschlossener Herzanhänger von vorn anzeigen" aria-pressed="false">
+              <img src="media/projects/near/near-heartpendant3.avif" alt="" loading="lazy">
+            </button>
+            <button class="near-shop__thumb" type="button" data-near-src="media/projects/near/near-heartpendant4.avif" data-near-alt="Herzanhänger von der Seite" aria-label="Herzanhänger von der Seite anzeigen" aria-pressed="false">
+              <img src="media/projects/near/near-heartpendant4.avif" alt="" loading="lazy">
+            </button>
+            <button class="near-shop__thumb" type="button" data-near-src="media/projects/near/near-heartpendant5.avif" data-near-alt="Lippen mit Balsam in Nahaufnahme" aria-label="Lippen mit Balsam in Nahaufnahme anzeigen" aria-pressed="false">
+              <img src="media/projects/near/near-heartpendant5.avif" alt="" loading="lazy">
+            </button>
+            <button class="near-shop__thumb" type="button" data-near-src="media/projects/near/near-heartpendant6.avif" data-near-alt="Model mit Herzanhänger" aria-label="Model mit Herzanhänger anzeigen" aria-pressed="false">
+              <img src="media/projects/near/near-heartpendant6.avif" alt="" loading="lazy">
+            </button>
+          </div>
+          <div class="near-shop__view">
+            <img id="nearProductImg" src="media/projects/near/near-heartpendant.avif" alt="Rote near-Schachtel mit Herzanhänger">
+          </div>
+        </div>
+      </section>
+
+      <section class="ot-notes" aria-label="Notizen zur Produktvisualisierung">
+        <h2 class="ot-notes__title" data-collage-reveal>was dahinter steckte</h2>
+
+        <article class="ot-box" data-collage-reveal>
+          <header class="ot-box__head">
+            <p class="ot-box__kicker">Product Visuals</p>
+            <h3 class="ot-box__title">Logo → Produktoberfläche</h3>
+          </header>
+          <div class="ot-box__body">
+            <section class="ot-block">
+              <h4 class="ot-block__label">Challenges</h4>
+              <p>Die größte Herausforderung der KI-generierten Produktvisualisierung lag in der präzisen Integration von Logos und Typografie auf der Produktoberfläche.</p>
+              <p>Dabei traten zwei wesentliche Probleme auf:</p>
+              <ul>
+                <li><strong>Ungenaue Positionierung:</strong> Trotz detaillierter Prompts platzierte die KI Logos und Schriftzüge nicht exakt an den gewünschten Stellen.</li>
+                <li><strong>Fehlerhafte Typografie:</strong> Die KI veränderte wiederholt die ursprüngliche Schriftart, Logo, Proportionen oder einzelne Buchstaben, wodurch die Markenkonsistenz verloren ging.</li>
+              </ul>
+            </section>
+
+            <section class="ot-block">
+              <h4 class="ot-block__label">Solutions</h4>
+              <p>Um wiederholte Generierungen zu vermeiden und eine präzisere Kontrolle über das Branding zu erhalten, setzte ich auf eine gezielte Maskierung statt reiner Prompt-Steuerung:</p>
+              <ol>
+                <li><strong>Farbige Maske:</strong> Die gewünschte Position und Form des Logos wurden mithilfe einer farbigen Maske direkt auf dem Referenzbild markiert.</li>
+                <li><strong>Gezielte Generierung:</strong> Die Maske diente der KI als visuelle Orientierung, um das Logo präziser auf der Produktoberfläche zu platzieren.</li>
+                <li><strong>Konsistentes Branding:</strong> Durch die Kombination aus visueller Referenz und gezieltem Prompting ließ sich die Positionierung verbessern und die ursprüngliche Typografie zuverlässiger beibehalten.</li>
+              </ol>
+            </section>
+          </div>
+        </article>
+      </section>
+
+      <!-- Outtakes wie bei nandemoii, vorerst mit drei Platzhaltern: spaeter
+           je <figure class="ot-tile"> mit <video> oder Bild einsetzen. -->
+      <section class="ot-stack" aria-label="Outtakes near">
+        <div class="ot-stack__head">
+          <h2 class="collage__title" data-collage-reveal>outtakes</h2>
+          <p class="collage__text" data-collage-reveal>Fehlgenerierung beim Logo auf Produkt</p>
+        </div>
+        <div class="ot-stack__grid">
+          <div class="ot-stack__col ot-stack__col--left">
+          <figure class="ot-tile ot-tile--image"><img src="media/projects/near/near-challenges1.avif" alt="Fehlgenerierung 1: Logo auf dem Produkt" loading="lazy"></figure>
+          <figure class="ot-tile ot-tile--image"><img src="media/projects/near/near-challenges2.avif" alt="Fehlgenerierung 2: Logo auf dem Produkt" loading="lazy"></figure>
+          </div>
+          <div class="ot-stack__col ot-stack__col--right">
+          <figure class="ot-tile ot-tile--image"><img src="media/projects/near/near-challenges3.avif" alt="Fehlgenerierung 3: Logo auf dem Produkt" loading="lazy"></figure>
+          </div>
+        </div>
+      </section>
+
+      <dialog class="near-reel" id="nearReel" aria-label="near Reel">
+        <button class="near-reel__close" type="button" aria-label="Schließen (ESC)">&times;</button>
+        <video class="near-reel__video" src="media/projects/near/near-reel-ad.mp4" controls playsinline preload="none"></video>
+      </dialog>
+    </div><!-- /near -->
 
     <!-- ================= Panel 2: Projekt 2 (Serum) =================
          Aufbau wie Projekt 1, aber ohne try-on-Abschnitt (kein Workflow
@@ -996,6 +1115,7 @@ is all we've got</pre>
   <script src="js/outtakes.js"></script>
   <script src="js/showroom.js"></script>
   <script src="js/imageviewer.js"></script>
+  <script src="js/near.js"></script>
   <script src="js/track.js"></script>
   <script src="js/topbar.js"></script>
   <script src="js/curtain.js"></script>

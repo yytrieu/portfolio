@@ -42,10 +42,7 @@
   }
 
   /* ---------- 2) Text zeilenweise ---------- */
-  function setupText() {
-    var notes = document.querySelector(".ot-notes");
-    if (!notes) return;
-
+  function setupText(notes) {
     /* Jede "Zeile" ist ein eigener Block: die Absaetze, jeder
        Aufzaehlungspunkt und die Ueberschriften. So laesst sich der Text
        Stueck fuer Stueck einblenden statt als eine grosse Flaeche.
@@ -102,7 +99,8 @@
 
   function init() {
     setupVideos();
-    setupText();
+    /* Jeder Textbereich fuer sich: es gibt mehr als einen. */
+    Array.prototype.forEach.call(document.querySelectorAll(".ot-notes"), setupText);
   }
 
   if (document.readyState === "loading") {

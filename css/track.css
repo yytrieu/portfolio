@@ -70,6 +70,27 @@
 .track__panel.is-current { z-index: 2; }
 .track__panel--2 { background: #000; }
 
+/* ---------- near cosmetic (bisher nur index.html) ---------- */
+
+/* Fuenfte Ansicht: die Spur wird nur dort breiter, wo es sie gibt. */
+.track:has(.track__panel--near) { width: 500vw; }
+.track__panel--near { background: #000; }
+
+.near-hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.near-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* ---------- Panel 2: Projekt 2 (Serum) ---------- */
 
 /* Hero von Projekt 2: ein Video, das die Buehne bildschirmfuellend
@@ -570,3 +591,7 @@
      (style.css: .hero-wrapper { height: 300vh }). */
   .hero-wrapper--serum { height: 200vh; }
 }
+
+/* Der lange Titel bricht um, statt unter die Knoepfe links und rechts zu
+   laufen. */
+.near-hero .stage__title { max-width: 6.5em; margin-inline: auto; }
