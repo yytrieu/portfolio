@@ -198,6 +198,7 @@
     var serumUserChoseMute = false;  // Nutzer hat selbst stumm geschaltet
     var serumOnOwn = false;          // Video steht auf seinem eigenen Screen
     var serumTicking = false;
+    var serumWasAway = false;        // weggescrollt, Neustart steht aus
 
     function serumSyncToggle() {
       if (serumToggle) serumToggle.setAttribute("aria-pressed", serumVideo.muted ? "true" : "false");
@@ -237,7 +238,22 @@
         : null;
       var ownScreen = serumScreenTop();
       var shouldPlay = serumActive && !document.hidden && screen !== null &&
-                       ownScreen !== null && screen === ownScreen;
+                       ownScreen !== null && screen === ownScreen &&
+                       /* Aus dem Bild gescrollt zaehlt als verlassen: sonst
+                          bleibt beim Zurueckkommen das Endbild stehen. */
+                       serumInViewport();
+
+      /* Die Buehne ist zwei Bildschirme hoch: auch wer nur darin ein Stueck
+         weg war und wieder nach oben kommt, sieht das Video von vorn. */
+      if (ownScreen !== null) {
+        var off = (window.pageYOffset || 0) - ownScreen;
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        if (off > vh * 0.5) serumWasAway = true;
+        else if (serumWasAway && off < vh * 0.15) {
+          serumWasAway = false;
+          serumOnOwn = false;
+        }
+      }
 
       if (shouldPlay) {
         /* Screen neu betreten: von vorn. Bleibt man auf dem Screen, laeuft
